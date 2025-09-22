@@ -1,0 +1,53 @@
+<idea-plugin>
+    <id>com.popup.plugin.WirelessAndroidDebug</id>
+    <name>Wireless Android Debug</name>
+    <vendor email="your.email@example.com" url="https://github.com/yourusername">Abhimanyu</vendor>
+    <description><![CDATA[
+        <h3>Wireless Android Debug Plugin</h3>
+        <p>Connect your Android device wirelessly for debugging and testing apps without USB cables.</p>
+        
+        <h4>Features:</h4>
+        <ul>
+            <li>🔗 Connect Android devices wirelessly via Wi-Fi</li>
+            <li>📱 Easy IP address input with validation</li>
+            <li>⚡ Progress indication during connection</li>
+            <li>🛠️ Comprehensive error handling and troubleshooting tips</li>
+            <li>✅ ADB availability check</li>
+        </ul>
+        
+        <h4>How to use:</h4>
+        <ol>
+            <li>🔌 Connect your Android device via USB cable first (required for initial setup)</li>
+            <li>⚙️ Enable USB debugging in Developer Options</li>
+            <li>📱 Allow USB debugging when prompted on your device</li>
+            <li>🛠️ Go to Tools > Connect Android Device Wirelessly</li>
+            <li>🌐 Enter your device's IP address</li>
+            <li>🔌 Disconnect USB cable and enjoy wireless debugging!</li>
+        </ol>
+        
+        <p><strong>Note:</strong> USB connection is required only for the initial setup. After that, you can connect wirelessly anytime!</p>
+        
+        <p><strong>Requirements:</strong> Android SDK with ADB in system PATH</p>
+    ]]></description>
+    
+    <version>1.0.0</version>
+    <idea-version since-build="202.0" until-build="242.*"/>
+    
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+    </extensions>
+
+    <actions>
+        <group>
+            <add-to-group group-id="ToolsMenu" anchor="first"/>
+            <action
+                    id="com.adb.wireless.connect.MyAction"
+                    class="com.adb.wireless.connect.MyAction"
+                    text="Connect Android Device Wirelessly"
+                    description="Connect your Android device wirelessly for debugging and testing apps"
+                    icon="/META-INF/pluginIcon.svg"/>
+        </group>
+    </actions>
+</idea-plugin>
