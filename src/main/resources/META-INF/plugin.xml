@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>com.popup.plugin.WirelessAndroidDebug</id>
     <name>Wireless Android Debug</name>
-    <vendor email="your.email@example.com" url="https://github.com/yourusername">Abhimanyu</vendor>
+    <vendor email="abhisharma95353@gmail.com" url="https://github.com/abhi95353">Abhimanyu</vendor>
     <description><![CDATA[
         <h3>Wireless Android Debug Plugin</h3>
         <p>Connect your Android device wirelessly for debugging and testing apps without USB cables.</p>
@@ -31,7 +31,7 @@
     ]]></description>
     
     <version>1.0.0</version>
-    <idea-version since-build="202.0" until-build="242.*"/>
+    <idea-version since-build="202.0" until-build="999.*"/>
     
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.modules.java</depends>
