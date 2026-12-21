@@ -3,48 +3,41 @@
     <name>Wireless Android Debug</name>
     <vendor email="abhisharma95353@gmail.com" url="https://github.com/abhi95353">Abhimanyu</vendor>
     <description><![CDATA[
-        <h3>Wireless Android Debug Plugin</h3>
-        <p>Connect your Android device wirelessly for debugging and testing apps without USB cables.</p>
-        
+        <h3>Wireless Android Debug</h3>
+        <p>Connect an Android device over Wi-Fi for debugging and testing without keeping a USB cable attached.</p>
+
         <h4>Features:</h4>
         <ul>
-            <li>🔗 Connect Android devices wirelessly via Wi-Fi</li>
-            <li>📱 Easy IP address input with validation</li>
-            <li>⚡ Progress indication during connection</li>
-            <li>🛠️ Comprehensive error handling and troubleshooting tips</li>
-            <li>✅ ADB availability check</li>
+            <li>Discovers ADB from the project SDK, ANDROID_HOME / ANDROID_SDK_ROOT, PATH, and common OS install locations</li>
+            <li>Saves a manually entered ADB path across IDE sessions</li>
+            <li>Detects ready USB devices and ignores emulators, wireless endpoints, and offline or unauthorized devices</li>
+            <li>Lets you pick a device when more than one USB phone is connected</li>
+            <li>Targets <code>adb tcpip</code> at the selected serial and confirms the wireless device appears in <code>adb devices</code></li>
+            <li>Runs ADB off the UI thread with timeouts and shows results on the EDT</li>
         </ul>
-        
+
         <h4>How to use:</h4>
         <ol>
-            <li>🔌 Connect your Android device via USB cable first (required for initial setup)</li>
-            <li>⚙️ Enable USB debugging in Developer Options</li>
-            <li>📱 Allow USB debugging when prompted on your device</li>
-            <li>🛠️ Go to Tools > Connect Android Device Wirelessly</li>
-            <li>🌐 Enter your device's IP address</li>
-            <li>🔌 Disconnect USB cable and enjoy wireless debugging!</li>
+            <li>Connect the Android device via USB for the initial setup</li>
+            <li>Enable USB debugging in Developer Options and accept the prompt on the device</li>
+            <li>Open Tools &gt; Connect Android Device Wirelessly</li>
+            <li>Enter the device IP address</li>
+            <li>Unplug USB after the plugin confirms the wireless connection</li>
         </ol>
-        
-        <p><strong>Note:</strong> USB connection is required only for the initial setup. After that, you can connect wirelessly anytime!</p>
-        
-        <p><strong>Requirements:</strong> Android SDK with ADB in system PATH</p>
-    ]]></description>
-    
-    <version>1.0.0</version>
-    <idea-version since-build="202.0" until-build="999.*"/>
-    
-    <depends>com.intellij.modules.platform</depends>
-    <depends>com.intellij.modules.java</depends>
 
-    <extensions defaultExtensionNs="com.intellij">
-    </extensions>
+        <p>If the device is already listening on port 5555, you can proceed without USB and connect by IP.</p>
+
+        <p><strong>Requirements:</strong> IntelliJ IDEA 2024.2+ or a matching Android Studio, Android SDK platform-tools, and a device on the same Wi-Fi network as the computer.</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
 
     <actions>
-        <group>
+        <group id="com.adb.wireless.connect.ToolsGroup">
             <add-to-group group-id="ToolsMenu" anchor="first"/>
             <action
                     id="com.adb.wireless.connect.MyAction"
-                    class="com.adb.wireless.connect.MyAction"
+                    class="com.adb.wireless.connect.WirelessConnectAction"
                     text="Connect Android Device Wirelessly"
                     description="Connect your Android device wirelessly for debugging and testing apps"
                     icon="/META-INF/pluginIcon.svg"/>
