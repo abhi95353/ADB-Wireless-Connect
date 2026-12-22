@@ -1,39 +1,43 @@
-# ADB-Wireless-Connect
+# Wireless Android Debug
 
-A powerful IntelliJ IDEA plugin that enables wireless ADB connections to Android devices. No more USB cables needed — manage your Android development workflow wirelessly with just one click.
+An IntelliJ IDEA / Android Studio plugin that switches a USB-connected Android device to wireless ADB and connects to it over Wi-Fi.
 
 ## Features
 
-- 🔌 **Wireless ADB Connection**: Connect Android devices to Android Studio over Wi-Fi
-- 🚀 **One-Click Setup**: Simple and intuitive connection process
-- 📱 **Multi-Device Support**: Manage multiple Android devices simultaneously
-- 🔄 **Auto-Reconnection**: Automatically reconnect to previously paired devices
-- 🛠️ **Developer Friendly**: Seamless integration with existing Android development workflow
+- Discovers `adb` from the project SDK (`local.properties`), `ANDROID_HOME` / `ANDROID_SDK_ROOT`, `PATH`, and common OS install locations
+- Remembers a manually entered ADB path across IDE sessions
+- Parses `adb devices` and treats only ready USB phones as setup devices
+- Lets you choose a device when more than one USB phone is connected
+- Runs `adb -s <serial> tcpip 5555`, then confirms the wireless endpoint is actually connected
+- Executes ADB off the UI thread with timeouts, including paths that contain spaces
 
 ## Installation
 
-1. Download the plugin from the JetBrains Marketplace
-2. Install the plugin in IntelliJ IDEA or Android Studio
-3. Restart your IDE
-4. Access the plugin through the Tools menu
+1. Install the plugin in IntelliJ IDEA or Android Studio
+2. Restart the IDE
+3. Open **Tools > Connect Android Device Wirelessly**
 
 ## Usage
 
-1. Ensure your Android device and computer are on the same Wi-Fi network
-2. Enable Developer Options and USB Debugging on your Android device
-3. Use the plugin to establish wireless connection
-4. Start developing without physical USB connections
+1. Put the computer and Android device on the same Wi-Fi network
+2. Enable Developer Options and USB debugging on the device
+3. Connect the device by USB and accept the debugging prompt
+4. Run **Connect Android Device Wirelessly** and enter the device IP address
+5. Unplug USB after the plugin confirms the wireless connection
+
+If the device is already in TCP/IP mode on port 5555, you can proceed without USB and connect by IP.
 
 ## Requirements
 
-- IntelliJ IDEA 2021.1+ or Android Studio
-- Android device with Developer Options enabled
-- Both devices on the same Wi-Fi network
+- IntelliJ IDEA 2024.2+ or Android Studio Ladybug (2024.2.1)+
+- Android SDK platform-tools (`adb`)
+- Android device with USB debugging enabled
+- Computer and device on the same Wi-Fi network
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome. Please open a pull request.
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
