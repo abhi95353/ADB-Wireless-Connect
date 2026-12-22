@@ -24,6 +24,24 @@ class AdbClient(
     fun connect(ip: String, port: Int = AdbDevice.DEFAULT_TCPIP_PORT): AdbResult =
         executor.execute(AdbCommand.connect(executable, ip, port), CONNECT_TIMEOUT)
 
+    fun detectDeviceWifiIp(serial: String): String? {
+        val routeResult = runCatching {
+            executor.execute(AdbCommand.ipRoute(executable, serial), SHELL_TIMEOUT)
+        }.getOrNull()
+        if (routeResult != null && !routeResult.timedOut) {
+            DeviceIpParser.parseIpRoute(routeResult.combinedOutput)?.let { return it }
+        }
+
+        val addrResult = runCatching {
+            executor.execute(AdbCommand.wlan0Addr(executable, serial), SHELL_TIMEOUT)
+        }.getOrNull()
+        if (addrResult != null && !addrResult.timedOut) {
+            DeviceIpParser.parseIpAddr(addrResult.combinedOutput)?.let { return it }
+        }
+
+        return null
+    }
+
     fun waitForUsbDevice(serial: String, attempts: Int = 10, delayMs: Long = 400): Boolean {
         repeat(attempts) { index ->
             val match = devices().firstOrNull { it.serial == serial }
@@ -118,6 +136,7 @@ class AdbClient(
         val DEVICES_TIMEOUT: Duration = Duration.ofSeconds(10)
         val TCPIP_TIMEOUT: Duration = Duration.ofSeconds(15)
         val CONNECT_TIMEOUT: Duration = Duration.ofSeconds(20)
+        val SHELL_TIMEOUT: Duration = Duration.ofSeconds(8)
         const val TCPIP_SETTLE_MS: Long = 1_500
         const val CONNECT_ATTEMPTS: Int = 3
         const val CONNECT_RETRY_MS: Long = 800

@@ -69,7 +69,16 @@ class WirelessConnectAction : AnAction("Connect Android Device Wirelessly") {
                     chooseConnectionTarget(project, usbReady, usbProblems, wirelessReady)
                 } ?: return
 
-                val ip = Edt.call { promptForIp(project, selection) } ?: return
+                val detectedIp = if (selection.usbSerial != null) {
+                    indicator.text = "Detecting device Wi-Fi IP..."
+                    indicator.fraction = 0.4
+                    client.detectDeviceWifiIp(selection.usbSerial)
+                } else {
+                    null
+                }
+                indicator.checkCanceled()
+
+                val ip = Edt.call { promptForIp(project, selection, detectedIp) } ?: return
                 indicator.checkCanceled()
 
                 indicator.text = "Connecting to $ip..."
@@ -206,17 +215,27 @@ class WirelessConnectAction : AnAction("Connect Android Device Wirelessly") {
         return ConnectionTarget(usbSerial = null, skipTcpip = true)
     }
 
-    private fun promptForIp(project: Project?, target: ConnectionTarget): String? {
+    private fun promptForIp(project: Project?, target: ConnectionTarget, detectedIp: String? = null): String? {
         val usbLine = target.usbSerial?.let { "Selected USB device: $it\n\n" }.orEmpty()
-        val raw = Messages.showInputDialog(
-            project,
+        val body = if (detectedIp != null) {
+            usbLine +
+                "Detected Wi-Fi IP address: $detectedIp\n" +
+                "Press OK to connect, or edit the IP if needed.\n\n" +
+                "Make sure your computer and device are on the same Wi-Fi network."
+        } else {
             usbLine +
                 "Enter your Android device's IP address:\n\n" +
                 "Find it under Settings > About phone > Status, or in the Wi-Fi network details.\n" +
                 "The computer and device must be on the same Wi-Fi network.\n\n" +
-                "Example: 192.168.1.105",
+                "Example: 192.168.1.105"
+        }
+        val raw = Messages.showInputDialog(
+            project,
+            body,
             "Connect Android Device Wirelessly",
             Messages.getQuestionIcon(),
+            detectedIp,
+            null,
         )
         val ip = IpAddressValidator.normalize(raw) ?: return null
         if (!IpAddressValidator.isValidIpv4(ip)) {

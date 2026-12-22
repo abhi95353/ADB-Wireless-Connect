@@ -32,5 +32,11 @@ data class AdbCommand(
 
         fun connect(executable: String, ip: String, port: Int = AdbDevice.DEFAULT_TCPIP_PORT): AdbCommand =
             AdbCommand(executable, listOf("connect", AdbDevice.serialFor(ip, port)))
+
+        fun ipRoute(executable: String, serial: String): AdbCommand =
+            AdbCommand(executable, listOf("shell", "ip", "route"), serial)
+
+        fun wlan0Addr(executable: String, serial: String): AdbCommand =
+            AdbCommand(executable, listOf("shell", "ip", "-f", "inet", "addr", "show", "wlan0"), serial)
     }
 }
